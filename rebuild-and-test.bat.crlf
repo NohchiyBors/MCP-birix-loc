@@ -1,0 +1,35 @@
+@echo off
+chcp 65001 >nul
+cd /d "%~dp0"
+echo ============================================
+echo Rebuild + smoke test after CRM refactor
+echo ============================================
+echo.
+
+if not exist node_modules\.bin\tsc.cmd (
+  echo [0/3] node_modules incomplete - running npm install first...
+  call npm install --no-audit --no-fund > npminstall-stdout.log 2> npminstall-stderr.log
+  if errorlevel 1 (
+    echo npm install FAILED. See npminstall-stderr.log:
+    type npminstall-stderr.log
+    pause
+    exit /b 1
+  )
+  echo npm install OK.
+  echo.
+)
+
+echo [1/3] npm run build (TypeScript -^> dist)...
+call npm run build > rebuild-stdout.log 2> rebuild-stderr.log
+if errorlevel 1 (
+  echo Build FAILED. See rebuild-stderr.log:
+  type rebuild-stderr.log
+  pause
+  exit /b 1
+)
+echo Build OK.
+echo.
+
+echo [2/3] Killing leftover MCP processes (3000/3001)...
+for /f "tokens=5" %%a in ('netstat -ano ^| findstr :3001 ^| findstr LISTENING 2^>nul') do taskkill /PID %%a /F >nul 2>&1
+for /f "tokens=5" %%a in ('netstat -ano ^| findstr :3000 ^| findstr LISTENING 2^>nul') do 

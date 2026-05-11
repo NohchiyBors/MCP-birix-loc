@@ -1,0 +1,62 @@
+# ─── Сборка и зависимости ─────────────────────────────────────────────────────
+node_modules/
+dist/
+*.js.map
+coverage/
+
+# ─── Секреты ──────────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.local
+*.secret
+*secret*
+*credentials*
+*credential*
+*cookie*
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# ─── Токены OAuth (per-machine, см. token-store.ts) ───────────────────────────
+.tokens.json
+.tokens-*.json
+.tokens/
+.tokens-*/
+*token*.json
+*tokens*.json
+*auth*.json
+
+# ─── Output-файлы .bat-скриптов ───────────────────────────────────────────────
+*-output.txt
+*-out.log
+*-err.log
+*-stdout.log
+*-stderr.log
+*.bat.tmp
+*.log
+
+# ─── Логи Claude Desktop, скопированные через grab-bitrix-log.bat ─────────────
+claude-bitrix-log-*.log
+
+# ─── Прочие диагностические/инсталляционные логи ──────────────────────────────
+tsc-install.log
+npminstall-*.log
+final-diagnose-output.txt
+test-bitrix-output.txt
+install-output.txt
+
+# ─── Одноразовые миграционные артефакты (audit-отчёты, дампы) ─────────────────
+MIGRATION_AUDIT_*.md
+migration-*.txt
+migrate-*-output.txt
+*-audit-*.json
+approve-linked-quotes-*.json
+quote-drafts-to-sent-audit-*.json
+PAYMENT_RECONCILIATION_*.xlsx
+UNRESOLVED_PAYMENTS_*.xlsx
